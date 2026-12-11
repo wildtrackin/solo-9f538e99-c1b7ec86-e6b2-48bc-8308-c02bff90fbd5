@@ -1,0 +1,12 @@
+.git
+.gitignore
+**/__pycache__
+*.pyc
+cpp/build
+data/state.json
+data/*.tmp
+verification
+scripts
+*.log
+node_modules
+.DS_Store

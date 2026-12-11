@@ -1,0 +1,28 @@
+[ref] case 1/3: {'theta_g_deg': 0.0, 'eps': 0.6, 'beta_deg': 180.0, 'U': 1.0}
+{"grid": [120, 31], "tag": "case0", "max_p_rel_diff": 0.0, "rms_p_rel_diff": 0.0, "Ix_cpp": 0.743803, "Iy_cpp": -0.645298, "Ix_ref": 0.743803, "Iy_ref": -0.645298, "Ix_rel_diff": 0.0, "Iy_rel_diff": 0.0, "pmax_cpp": 1.359894, "pmax_ref": 1.359894, "pmax_rel_diff": 0.0, "cav_iou": 1.0, "ref_sweeps": 225, "ref_last_diff": 0.0, "elapsed_s": 0.1, "pass": true}
+[ref] case 2/3: {'theta_g_deg': 123.4, 'eps': 0.7258, 'beta_deg': 219.02, 'U': 1.0}
+{"grid": [120, 31], "tag": "case1", "max_p_rel_diff": 0.0, "rms_p_rel_diff": 0.0, "Ix_cpp": -0.148718, "Iy_cpp": -1.861037, "Ix_ref": -0.148718, "Iy_ref": -1.861037, "Ix_rel_diff": 0.0, "Iy_rel_diff": 0.0, "pmax_cpp": 3.201305, "pmax_ref": 3.201305, "pmax_rel_diff": 0.0, "cav_iou": 1.0, "ref_sweeps": 250, "ref_last_diff": 0.0, "elapsed_s": 0.1, "pass": true}
+[ref] case 3/3: {'theta_g_deg': 358.0, 'eps': 0.883, 'beta_deg': 205.4, 'U': 0.5}
+{"grid": [120, 31], "tag": "case2", "max_p_rel_diff": 0.0, "rms_p_rel_diff": 0.0, "Ix_cpp": 0.00021, "Iy_cpp": -4.01, "Ix_ref": 0.00021, "Iy_ref": -4.01, "Ix_rel_diff": 0.0, "Iy_rel_diff": 0.0, "pmax_cpp": 9.11053, "pmax_ref": 9.11053, "pmax_rel_diff": 0.0, "cav_iou": 1.0, "ref_sweeps": 250, "ref_last_diff": 0.0, "elapsed_s": 0.1, "pass": true}
+[ref] equilibrium cross-check ...
+{
+  "W": 2.0,
+  "U": 1.0,
+  "theta_g_deg": 0.0,
+  "grid": [
+    180,
+    31
+  ],
+  "cpp_eps": 0.7258256714912851,
+  "cpp_beta_deg": 219.0093122715184,
+  "cpp_residual": 5.228805974459924e-12,
+  "ref_eps_at_cpp_root": 0.7258256714912851,
+  "ref_beta_deg_at_cpp_root": 219.0093122715184,
+  "ref_balance_residual": 2.6511897704691415e-10,
+  "ref_Ix": 2.1845720229791376e-10,
+  "ref_Iy": -1.9999999995168554,
+  "polished_eps": 0.7258256714912851,
+  "polished_beta_deg": 219.0093122715184,
+  "pass": true
+}
+REPORT: /workspace/verification/evidence/reference_report.json ALL_PASS: True

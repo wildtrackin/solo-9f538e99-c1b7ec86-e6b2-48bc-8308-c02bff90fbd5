@@ -1,0 +1,7 @@
+[build] compiler: g++ (Debian 12.2.0-14+deb12u1) 12.2.0
+[build] sources -> /workspace/cpp/build
+[build] OK:
+-rwxr-xr-x 1 node node 207K Dec 11 19:59 /workspace/cpp/build/bearing_cli
+-rwxr-xr-x 1 node node 214K Dec 11 19:59 /workspace/cpp/build/libbearing.so
+-rw-r--r-- 1 node node 296K Dec 11 19:59 /workspace/cpp/build/libbearing_static.a
+1.0.0

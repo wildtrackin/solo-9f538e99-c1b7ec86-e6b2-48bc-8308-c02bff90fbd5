@@ -1,0 +1,136 @@
+{
+  "base_url": "http://127.0.0.1:18080",
+  "checks": [
+    {
+      "name": "health",
+      "ok": true,
+      "detail": "v=1.0.0 0.00s"
+    },
+    {
+      "name": "static /",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "static /static/app.js",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "static /static/styles.css",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "analyze http",
+      "ok": true,
+      "detail": "14.6s"
+    },
+    {
+      "name": "analyze under 30s",
+      "ok": true,
+      "detail": "solver 14.6s / wall 14.6s"
+    },
+    {
+      "name": "segments non-empty",
+      "ok": true,
+      "detail": "[(211.23046875, 295.27)]"
+    },
+    {
+      "name": "two per-condition arc sets",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "union matches limiting condition",
+      "ok": true,
+      "detail": "union=[{'start_deg': 211.23046875, 'length_deg': 295.2734375, 'end_deg': 146.50390625, 'wraps': True}] heavy=[{'start_deg': 211.23046875, 'length_deg': 295.2734375, 'end_deg': 146.50390625, 'wraps': True}]"
+    },
+    {
+      "name": "add valid slot",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "add invalid slot",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "slot 300 valid",
+      "ok": true,
+      "detail": "{'id': 's_366465ad0443', 'theta_g_deg': 300.0, 'label': '槽位 300.0°', 'created_at': 1797019055.1921144, 'valid': True, 'causes': [], 'cause_details': []}"
+    },
+    {
+      "name": "slot 180 invalid with cause #2",
+      "ok": true,
+      "detail": "causes=[1] details=[(1, 4, 0.5)]"
+    },
+    {
+      "name": "inspect http",
+      "ok": true,
+      "detail": "2.4s"
+    },
+    {
+      "name": "cond#0 equilibrium residual<=1e-6",
+      "ok": true,
+      "detail": "eps=0.72473 beta=218.81 res=5.80e-12"
+    },
+    {
+      "name": "cond#0 force balance Fy≈W",
+      "ok": true,
+      "detail": "Fy=2.00000000 W=2.0"
+    },
+    {
+      "name": "cond#0 pmax positive and no negative p",
+      "ok": true,
+      "detail": "pmax=3.2178 pmin=0.00e+00"
+    },
+    {
+      "name": "cond#1 equilibrium residual<=1e-6",
+      "ok": true,
+      "detail": "eps=0.88244 beta=205.29 res=1.15e-13"
+    },
+    {
+      "name": "cond#1 force balance Fy≈W",
+      "ok": true,
+      "detail": "Fy=4.00000000 W=4.0"
+    },
+    {
+      "name": "cond#1 pmax positive and no negative p",
+      "ok": true,
+      "detail": "pmax=9.0160 pmin=0.00e+00"
+    },
+    {
+      "name": "pressure field returned",
+      "ok": true,
+      "detail": "dims=120x31"
+    },
+    {
+      "name": "cavitation ranges present for heavy cond",
+      "ok": true,
+      "detail": "[(210.7, 87.8), (306.8, 66.0)]"
+    },
+    {
+      "name": "state persists two slots + conditions",
+      "ok": true,
+      "detail": "slots=[300.0, 180.0]"
+    },
+    {
+      "name": "delete slot",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "heavy analyze empty set",
+      "ok": true,
+      "detail": "segs=[]"
+    },
+    {
+      "name": "remaining slot invalidated by new condition",
+      "ok": true,
+      "detail": "[(300.0, False, [0])]"
+    }
+  ],
+  "ok": true
+}

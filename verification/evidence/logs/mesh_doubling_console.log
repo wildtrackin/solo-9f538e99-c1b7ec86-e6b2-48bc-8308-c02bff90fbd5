@@ -1,0 +1,19 @@
+[mesh] running production grid A ...
+[mesh] A done in 15.5s segments=[{'start_deg': 211.23046875, 'length_deg': 295.2734375, 'end_deg': 146.50390625, 'wraps': True}]
+[mesh] running doubled grid B ...
+[mesh] B done in 230.1s segments=[{'start_deg': 211.23916480654765, 'length_deg': 295.0919828869047, 'end_deg': 146.33114769345235, 'wraps': True}]
+{
+  "max_union_shift": 0.17275799999998753,
+  "per_cond": [
+    [
+      0,
+      0.0
+    ],
+    [
+      1,
+      0.173
+    ]
+  ],
+  "pass": true
+}
+report: /workspace/verification/evidence/mesh_report.json

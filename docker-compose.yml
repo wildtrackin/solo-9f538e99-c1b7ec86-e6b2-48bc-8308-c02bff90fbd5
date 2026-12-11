@@ -1,0 +1,23 @@
+services:
+  bearing-selector:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: bearing-selector:1.0
+    container_name: bearing-selector
+    ports:
+      - "8080:8080"
+    volumes:
+      # Persist operating conditions and saved groove slots across restarts.
+      - ./data:/app/data
+    environment:
+      BEARING_LIB: /app/lib/libbearing.so
+      BEARING_DATA: /app/data/state.json
+      BEARING_PORT: "8080"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", -c, "import urllib.request,sys; r=urllib.request.urlopen('http://127.0.0.1:8080/api/health',timeout=3); sys.exit(0 if r.status==200 else 1)"]
+      interval: 10s
+      timeout: 4s
+      retries: 6
+      start_period: 25s

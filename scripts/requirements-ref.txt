@@ -1,0 +1,2 @@
+# Optional dependency for scripts/ref_reference.py (independent numpy reference)
+numpy>=1.24

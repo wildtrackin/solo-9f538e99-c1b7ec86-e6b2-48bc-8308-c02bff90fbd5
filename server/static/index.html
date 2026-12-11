@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>滑动轴承供油槽角度选型 · Reynolds 求解</title>
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="logo-mark">轴</div>
+    <div>
+      <h1>滑动轴承供油槽角度选型系统</h1>
+      <p class="subtitle">展开域 θ∈[0, 2π)（0° 为正上方、顺转向），z∈[−0.5, 0.5]　·　Reynolds 方程 + Swift–Stieber 空化　·　C++ 求解库</p>
+    </div>
+  </div>
+  <div class="top-status">
+    <span id="libVersion" class="pill">求解器加载中…</span>
+    <span id="runTiming" class="pill hidden"></span>
+  </div>
+</header>
+
+<main class="layout">
+  <aside class="panel side">
+    <section class="block">
+      <div class="block-head">
+        <h2>计算工况</h2>
+        <span class="muted">最多 6 个</span>
+      </div>
+      <div id="condRows" class="cond-rows"></div>
+      <button id="addCondBtn" class="btn ghost block-btn" type="button">＋ 添加工况</button>
+      <p class="hint">W：竖直向下载荷；U：转速，均为正数（与题面无量纲方程一致）。</p>
+    </section>
+
+    <section class="block">
+      <h2>最小膜厚下限</h2>
+      <div class="hmin-row">
+        <input id="hMinInput" type="number" min="0.01" max="0.99" step="0.01" value="0.10">
+        <span class="unit">h<sub>min</sub> ≥ 该值（即 ε ≤ 1 − h<sub>min</sub>，且 ε ≤ 0.95）</span>
+      </div>
+    </section>
+
+    <button id="analyzeBtn" class="btn primary big block-btn" type="button">计算可行 θg 集合</button>
+    <div id="analyzeMsg" class="msg" role="status"></div>
+
+    <section class="block slots-block">
+      <div class="block-head">
+        <h2>已保存选定槽位</h2>
+        <span id="slotCount" class="count-badge">0</span>
+      </div>
+      <div id="slotList" class="slot-list"></div>
+      <button id="saveSlotBtn" class="btn block-btn" type="button">保存当前 θg 到槽位</button>
+      <p class="hint">工况修改并重新计算后，落出可行集合的槽位会标为“失效”并指出致因工况；数据重启后保留。</p>
+    </section>
+  </aside>
+
+  <section class="panel main-panel">
+    <div class="viz-grid">
+      <div class="ring-card">
+        <svg id="ringSvg" viewBox="0 0 420 420" role="img" aria-label="轴承展开角度环图，绿色为可行槽角区间">
+          <defs>
+            <radialGradient id="ringBg" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#f8fafc"/>
+              <stop offset="100%" stop-color="#eef2f7"/>
+            </radialGradient>
+          </defs>
+          <circle cx="210" cy="210" r="196" fill="url(#ringBg)" stroke="#dbe3ee"/>
+          <g id="ringTicks"></g>
+          <circle cx="210" cy="210" r="150" fill="none" stroke="#e2e8f0" stroke-width="16"/>
+          <g id="cavArcs"></g>
+          <g id="feasArcs"></g>
+          <g id="grooveMarker"></g>
+          <g id="slotMarkers"></g>
+          <circle cx="210" cy="210" r="4" fill="#334155"/>
+          <text x="210" y="206" text-anchor="middle" class="ring-center-title">θ 环</text>
+          <text x="210" y="224" text-anchor="middle" class="ring-center-sub">点击环上任意角度</text>
+        </svg>
+        <div class="legend">
+          <span><i class="swatch green"></i>可行 θg</span>
+          <span><i class="swatch orange"></i>所选工况破裂区</span>
+          <span><i class="swatch blue"></i>当前供油槽</span>
+          <span><i class="swatch red"></i>失效槽位</span>
+        </div>
+      </div>
+
+      <div class="angle-card">
+        <h2>可行角度集合（θg）</h2>
+        <div id="segList" class="seg-list">
+          <p class="muted">尚未计算。</p>
+        </div>
+        <div class="angle-pick">
+          <label for="thetaInput">任选 θg</label>
+          <input id="thetaInput" type="number" min="0" max="359.999" step="0.1" value="0.0">
+          <span class="unit">度（0°＝正上方，顺转向增大）</span>
+          <button id="inspectBtn" class="btn primary" type="button">查看工况详情</button>
+        </div>
+        <div id="angleBar" class="angle-bar" title="点击选择角度"></div>
+        <div class="bar-labels"><span>0°</span><span>90°</span><span>180°</span><span>270°</span><span>360°</span></div>
+      </div>
+    </div>
+
+    <section class="detail-block">
+      <div class="detail-head">
+        <h2>各工况平衡详情 <span id="detailTheta" class="theta-tag"></span></h2>
+        <span id="inspectMsg" class="msg inline"></span>
+      </div>
+      <div class="table-wrap">
+        <table id="detailTable">
+          <thead>
+            <tr>
+              <th>#</th><th>W</th><th>U</th><th>ε</th><th>β（最小膜厚角）</th>
+              <th>峰值压力 p<sub>max</sub></th><th>平衡相对残差</th><th>ε≤上限</th><th>破裂区范围</th>
+            </tr>
+          </thead>
+          <tbody id="detailBody">
+            <tr><td colspan="9" class="muted center">选择 θg 后显示各工况结果。</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="heat-card">
+        <div class="heat-head">
+          <span id="heatTitle">压力场云图</span>
+          <span class="muted">横轴 θ（度），纵轴 z；蓝框为供油槽（θg±0.1 rad，|z|≤0.3），暗色为破裂区</span>
+        </div>
+        <canvas id="heatCanvas" width="900" height="300"></canvas>
+        <div class="colorbar-row">
+          <span>0</span><div id="colorbar" class="colorbar"></div><span id="cbMax">p_max</span>
+        </div>
+      </div>
+    </section>
+  </section>
+</main>
+
+<footer class="footer">
+  <p>
+    平衡约定：油膜对轴颈的合力为 <code>F = −∫∫ p (sinθ, cosθ) dθ dz</code>（向上为正），
+    与竖直向下载荷 W 平衡要求 F<sub>x</sub>=0、F<sub>y</sub>=W，且 ε≤min(0.95, 1−h_min)、相对残差≤1e-6。
+    空化采用 Swift–Stieber 条件（破裂区 p=0、边界压力梯度连续）。所有角度结果以度显示，内部求解为弧度。
+  </p>
+</footer>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
